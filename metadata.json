@@ -1,0 +1,5 @@
+{
+  "name": "MyCal",
+  "description": "A Google Calendar replica featuring a week view, event management.",
+  "requestFramePermissions": []
+}
