@@ -14,20 +14,39 @@ const App: React.FC = () => {
   
   // Load events from local storage on mount
   useEffect(() => {
-    const stored = localStorage.getItem('gemini-calendar-events');
+    // Prefer the neutral key; migrate from legacy 'gemini-calendar-events' if needed
+    const NEW_KEY = 'calendar-events';
+    const LEGACY_KEY = 'gemini-calendar-events';
+
+    let stored = localStorage.getItem(NEW_KEY);
+    if (!stored) {
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy) {
+        // Migrate legacy data to the new key
+        localStorage.setItem(NEW_KEY, legacy);
+        localStorage.removeItem(LEGACY_KEY);
+        stored = legacy;
+      }
+    }
+
     if (stored) {
-      const parsed = JSON.parse(stored).map((e: any) => ({
-        ...e,
-        start: new Date(e.start),
-        end: new Date(e.end)
-      }));
-      setEvents(parsed);
+      try {
+        const parsed = JSON.parse(stored).map((e: any) => ({
+          ...e,
+          start: new Date(e.start),
+          end: new Date(e.end)
+        }));
+        setEvents(parsed);
+      } catch {
+        // If parsing fails, clear corrupt data for a clean start
+        localStorage.removeItem(NEW_KEY);
+      }
     }
   }, []);
 
   // Save events to local storage
   useEffect(() => {
-    localStorage.setItem('gemini-calendar-events', JSON.stringify(events));
+    localStorage.setItem('calendar-events', JSON.stringify(events));
   }, [events]);
 
   const handleDateSelect = (date: Date) => {

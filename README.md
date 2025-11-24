@@ -51,4 +51,5 @@ This will launch the application in your default browser, typically at `http://l
     *   `EventModal.tsx`: Form modal for creating/editing events.
 *   `utils/dateUtils.ts`: Helper functions for date manipulation and formatting.
 *   `types.ts`: TypeScript interfaces for Events and other data structures.
+  
 # My-cal
