@@ -37,7 +37,7 @@ npm install
 To start the development server:
 
 ```bash
-npm start
+npm run dev
 ```
 
 This will launch the application in your default browser, typically at `http://localhost:3000`.
